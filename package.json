@@ -1,6 +1,6 @@
 {
   "name": "@mertgulcann/rn-ui-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cross-platform React Native UI kit with iOS-like components",
   "main": "build/index.js",
   "types": "build/index.d.ts",
