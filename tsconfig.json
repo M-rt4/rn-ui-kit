@@ -1,18 +1,26 @@
 {
   "compilerOptions": {
+    "lib": ["DOM", "ESNext"],
+    "types": ["react"],
+    "jsx": "react-native",
     "target": "ESNext",
-    "module": "ESNext",
     "moduleResolution": "bundler",
-    "jsx": "react-jsx",
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true,
+    "module": "ESNext",
+    "moduleDetection": "force",
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "lib": ["ESNext"],
-    "types": ["react"]
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "rootDir": "./src",
+    "outDir": "./build"
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"]
+  "include": ["./src"],
+  "exclude": ["**/__mocks__/*", "**/__tests__/*", "node_modules", "build"]
 }

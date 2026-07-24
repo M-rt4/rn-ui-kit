@@ -1,17 +1,24 @@
 import { useCallback, useMemo, useState } from "react";
-import { Alert, type AlertButton, Platform } from "react-native";
-import { ConfirmationModal } from "./confirmation-modal";
+import {
+  Alert as NativeAlert,
+  type AlertButton as NativeAlertButton,
+  Platform,
+} from "react-native";
+import { AlertView as AndroidAlertView } from "./android";
+import { AlertView as IOSAlertView } from "./ios";
 import type {
-  ConfirmationModalButtonRole,
-  ConfirmationModalProps,
-  ConfirmationModalShowConfig,
+  AlertActionRole,
+  AlertShowConfig,
+  AlertViewProps,
 } from "./types";
 
-export type { ConfirmationModalShowConfig };
+export type { AlertShowConfig };
 
-const toAlertButtonStyle = (
-  role: ConfirmationModalButtonRole | undefined,
-): AlertButton["style"] => {
+const AlertView = Platform.OS === "ios" ? IOSAlertView : AndroidAlertView;
+
+const toNativeAlertButtonStyle = (
+  role: AlertActionRole | undefined,
+): NativeAlertButton["style"] => {
   if (role === "cancel") {
     return "cancel";
   }
@@ -21,46 +28,49 @@ const toAlertButtonStyle = (
   return "default";
 };
 
-const showNativeAlert = (config: ConfirmationModalShowConfig) => {
-  const buttons: AlertButton[] | undefined =
+const showNativeAlert = (config: AlertShowConfig) => {
+  const buttons: NativeAlertButton[] | undefined =
     config.buttons.length === 0
       ? undefined
       : config.buttons.map((button) => ({
           text: button.label,
-          style: toAlertButtonStyle(button.role),
+          style: toNativeAlertButtonStyle(button.role),
           onPress: button.onPress,
         }));
 
-  Alert.alert(config.title, config.message, buttons, {
+  NativeAlert.alert(config.title, config.message, buttons, {
     cancelable: config.dismissOnBackdropPress ?? false,
   });
 };
 
-export type UseConfirmationModalOptions = Pick<
-  ConfirmationModalProps,
+export type UseAlertOptions = Pick<
+  AlertViewProps,
   "onSelectionHaptic" | "renderBackdrop"
 >;
 
 /**
- * Imperative confirmation API.
+ * Imperative alert API (same shape as Pepapp's confirmation hook).
  * - iOS: native `Alert.alert`
- * - Android: custom `ConfirmationModal` (iOS-like UI)
+ * - Android: custom iOS-like `AlertView` (`android.tsx`)
  *
  * Render `{modal}` once in the component tree (Android only; null on iOS).
+ *
+ * @example
+ * ```tsx
+ * const alert = useAlert();
+ * alert.show({ title, message, buttons });
+ * return <>{alert.modal}</>;
+ * ```
  */
-export const useConfirmationModal = (
-  options: UseConfirmationModalOptions = {},
-) => {
-  const [config, setConfig] = useState<ConfirmationModalShowConfig | null>(
-    null,
-  );
+export const useAlert = (options: UseAlertOptions = {}) => {
+  const [config, setConfig] = useState<AlertShowConfig | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   const hide = useCallback(() => {
     setIsVisible(false);
   }, []);
 
-  const show = useCallback((next: ConfirmationModalShowConfig) => {
+  const show = useCallback((next: AlertShowConfig) => {
     if (Platform.OS === "ios") {
       showNativeAlert(next);
       return;
@@ -76,7 +86,7 @@ export const useConfirmationModal = (
     }
 
     return (
-      <ConfirmationModal
+      <AlertView
         isVisible={isVisible}
         title={config.title}
         message={config.message}
@@ -104,3 +114,8 @@ export const useConfirmationModal = (
 
   return { show, hide, modal };
 };
+
+/** @deprecated Use `useAlert`. Same API: `{ show, hide, modal }`. */
+export const useConfirmationModal = useAlert;
+/** @deprecated Use `UseAlertOptions`. */
+export type UseConfirmationModalOptions = UseAlertOptions;

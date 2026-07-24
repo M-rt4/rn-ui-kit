@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["RnUiKitModule"]
+  },
+  "android": {
+    "modules": ["com.mertgulcann.rnuikit.RnUiKitModule"]
+  }
+}

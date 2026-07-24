@@ -1,18 +1,18 @@
-export type ConfirmationModalButtonRole = "default" | "cancel" | "destructive";
+export type AlertActionRole = "default" | "cancel" | "destructive";
 
-export type ConfirmationModalButton = {
+export type AlertAction = {
   label: string;
   onPress: () => void;
-  role?: ConfirmationModalButtonRole;
+  role?: AlertActionRole;
   disabled?: boolean;
   loading?: boolean;
 };
 
-export type ConfirmationModalProps = {
+export type AlertViewProps = {
   isVisible: boolean;
   title: string;
   message?: string;
-  buttons: ConfirmationModalButton[];
+  buttons: AlertAction[];
   /**
    * Button placement preference (native iOS alert convention):
    * - "vertical": always stacked.
@@ -23,7 +23,7 @@ export type ConfirmationModalProps = {
   layout?: "horizontal" | "vertical";
   /**
    * When true, tapping the backdrop (and Android hardware back) dismisses the
-   * modal. Defaults to false: the user can only interact through the buttons,
+   * alert. Defaults to false: the user can only interact through the buttons,
    * so tapping outside does nothing.
    */
   dismissOnBackdropPress?: boolean;
@@ -42,10 +42,19 @@ export type ConfirmationModalProps = {
   }) => React.ReactNode;
 };
 
-export type ConfirmationModalShowConfig = {
+export type AlertShowConfig = {
   title: string;
   message?: string;
-  buttons: ConfirmationModalButton[];
-  layout?: ConfirmationModalProps["layout"];
+  buttons: AlertAction[];
+  layout?: AlertViewProps["layout"];
   dismissOnBackdropPress?: boolean;
 };
+
+/** @deprecated Use `AlertActionRole`. */
+export type ConfirmationModalButtonRole = AlertActionRole;
+/** @deprecated Use `AlertAction`. */
+export type ConfirmationModalButton = AlertAction;
+/** @deprecated Use `AlertViewProps`. */
+export type ConfirmationModalProps = AlertViewProps;
+/** @deprecated Use `AlertShowConfig`. */
+export type ConfirmationModalShowConfig = AlertShowConfig;

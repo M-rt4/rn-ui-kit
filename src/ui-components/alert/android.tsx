@@ -17,12 +17,9 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { DefaultBackdrop } from "../backdrop/default-backdrop";
-import { useRnUi } from "../theme";
-import type {
-  ConfirmationModalButtonRole,
-  ConfirmationModalProps,
-} from "./types";
+import { DefaultBackdrop } from "../../backdrop/default-backdrop";
+import { useRnUi } from "../../theme";
+import type { AlertActionRole, AlertViewProps } from "./types";
 
 const CARD_MAX_WIDTH = 270;
 const CENTER_PADDING = 32;
@@ -31,11 +28,15 @@ const BACKDROP_INTENSITY = 25;
 const BACKDROP_FALLBACK_OPACITY = 0.35;
 
 const getButtonTypographyKey = (
-  role: ConfirmationModalButtonRole,
+  role: AlertActionRole,
 ): "button" | "buttonCancel" =>
   role === "cancel" ? "buttonCancel" : "button";
 
-export const ConfirmationModal = ({
+/**
+ * Android: iOS-like alert UI (custom modal).
+ * Edit this file when changing Android alert visuals/behavior.
+ */
+export const AlertView = ({
   isVisible,
   title,
   message,
@@ -45,7 +46,7 @@ export const ConfirmationModal = ({
   onRequestClose,
   onSelectionHaptic: onSelectionHapticProp,
   renderBackdrop: renderBackdropProp,
-}: ConfirmationModalProps) => {
+}: AlertViewProps) => {
   const {
     theme,
     onSelectionHaptic: onSelectionHapticCtx,

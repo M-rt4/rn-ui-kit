@@ -2,83 +2,55 @@
   "name": "@mertgulcann/rn-ui-kit",
   "version": "0.1.0",
   "description": "Cross-platform React Native UI kit with iOS-like components",
-  "license": "MIT",
-  "author": "mertgulcann",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/M-rt4/rn-ui-kit.git"
-  },
-  "homepage": "https://github.com/M-rt4/rn-ui-kit#readme",
-  "bugs": {
-    "url": "https://github.com/M-rt4/rn-ui-kit/issues"
-  },
-  "main": "./lib/index.js",
-  "types": "./lib/index.d.ts",
-  "react-native": "./src/index.ts",
-  "exports": {
-    ".": {
-      "react-native": "./src/index.ts",
-      "types": "./lib/index.d.ts",
-      "import": "./lib/index.js",
-      "require": "./lib/index.js",
-      "default": "./lib/index.js"
-    },
-    "./unistyles": {
-      "react-native": "./src/unistyles/index.ts",
-      "types": "./lib/unistyles/index.d.ts",
-      "import": "./lib/unistyles/index.js",
-      "require": "./lib/unistyles/index.js",
-      "default": "./lib/unistyles/index.js"
-    },
-    "./expo": {
-      "react-native": "./src/backdrop/expo-blur-backdrop.tsx",
-      "types": "./lib/backdrop/expo-blur-backdrop.d.ts",
-      "import": "./lib/backdrop/expo-blur-backdrop.js",
-      "require": "./lib/backdrop/expo-blur-backdrop.js",
-      "default": "./lib/backdrop/expo-blur-backdrop.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "src",
-    "lib",
-    "README.md",
-    "LICENSE"
-  ],
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "type-check": "tsc --noEmit -p tsconfig.json",
-    "prepublishOnly": "npm run type-check && npm run build",
-    "pack:check": "npm pack --dry-run"
-  },
-  "peerDependencies": {
-    "expo-blur": "*",
-    "react": ">=18",
-    "react-native": ">=0.73",
-    "react-native-reanimated": ">=3",
-    "react-native-worklets": "*"
-  },
-  "peerDependenciesMeta": {
-    "expo-blur": {
-      "optional": true
-    }
-  },
-  "devDependencies": {
-    "@types/react": "~19.2.10",
-    "react": "19.2.3",
-    "react-native": "0.85.3",
-    "react-native-reanimated": "4.3.1",
-    "react-native-worklets": "0.8.3",
-    "typescript": "~5.9.2"
+    "build": "tsc",
+    "clean": "node internal/module_scripts/clean.js",
+    "lint": "eslint src/",
+    "type-check": "tsc --noEmit",
+    "prepare": "node internal/module_scripts/prepare.js",
+    "open:ios": "node internal/module_scripts/open-ios.js",
+    "open:android": "node internal/module_scripts/open-android.js"
   },
   "keywords": [
     "react-native",
     "expo",
     "ui-kit",
-    "confirmation-modal",
+    "alert",
     "ios",
     "android"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/M-rt4/rn-ui-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/M-rt4/rn-ui-kit/issues"
+  },
+  "author": "mertgulcann <mert44994@gmail.com> (https://github.com/M-rt4)",
+  "license": "MIT",
+  "homepage": "https://github.com/M-rt4/rn-ui-kit#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "~19.1.10",
+    "eslint": "~9.39.4",
+    "eslint-config-universe": "^15.0.3",
+    "expo": "^57.0.7",
+    "prettier": "^3.0.0",
+    "react": "19.1.1",
+    "react-native": "0.82.1",
+    "react-native-reanimated": "4.1.5",
+    "react-native-worklets": "0.6.1",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-reanimated": ">=3",
+    "react-native-worklets": "*"
+  },
   "publishConfig": {
     "access": "public"
   },
