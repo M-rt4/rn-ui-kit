@@ -343,4 +343,4 @@ Related deprecated type aliases: `ConfirmationModalButton`, `ConfirmationModalSh
 
 ## License
 
-MIT © [mertgulcann](https://github.com/M-rt4)
+MIT © [M-rt4](https://github.com/M-rt4)
