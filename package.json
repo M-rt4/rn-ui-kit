@@ -1,48 +1,65 @@
 {
-  "name": "@mertgulcann/rn-ui",
+  "name": "@mertgulcann/rn-ui-kit",
   "version": "0.1.0",
   "description": "Cross-platform React Native UI kit with iOS-like components",
   "license": "MIT",
   "author": "mertgulcann",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MertGulcann/rn-ui.git"
+    "url": "https://github.com/M-rt4/rn-ui-kit.git"
   },
-  "main": "src/index.ts",
-  "types": "src/index.ts",
-  "react-native": "src/index.ts",
+  "homepage": "https://github.com/M-rt4/rn-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/M-rt4/rn-ui-kit/issues"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "react-native": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./unistyles": "./src/unistyles/index.ts",
-    "./expo": "./src/backdrop/expo-blur-backdrop.tsx",
+    ".": {
+      "react-native": "./src/index.ts",
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./unistyles": {
+      "react-native": "./src/unistyles/index.ts",
+      "types": "./lib/unistyles/index.d.ts",
+      "import": "./lib/unistyles/index.js",
+      "require": "./lib/unistyles/index.js",
+      "default": "./lib/unistyles/index.js"
+    },
+    "./expo": {
+      "react-native": "./src/backdrop/expo-blur-backdrop.tsx",
+      "types": "./lib/backdrop/expo-blur-backdrop.d.ts",
+      "import": "./lib/backdrop/expo-blur-backdrop.js",
+      "require": "./lib/backdrop/expo-blur-backdrop.js",
+      "default": "./lib/backdrop/expo-blur-backdrop.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "lib",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "type-check": "tsc --noEmit",
-    "lint": "tsc --noEmit"
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "npm run type-check && npm run build",
+    "pack:check": "npm pack --dry-run"
   },
   "peerDependencies": {
     "expo-blur": "*",
-    "expo-haptics": "*",
     "react": ">=18",
     "react-native": ">=0.73",
     "react-native-reanimated": ">=3",
-    "react-native-unistyles": ">=3",
     "react-native-worklets": "*"
   },
   "peerDependenciesMeta": {
     "expo-blur": {
-      "optional": true
-    },
-    "expo-haptics": {
-      "optional": true
-    },
-    "react-native-unistyles": {
       "optional": true
     }
   },
@@ -56,12 +73,11 @@
   },
   "keywords": [
     "react-native",
-    "ui",
+    "expo",
+    "ui-kit",
     "confirmation-modal",
-    "alert",
     "ios",
-    "android",
-    "expo"
+    "android"
   ],
   "publishConfig": {
     "access": "public"

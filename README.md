@@ -1,32 +1,29 @@
-# @mertgulcann/rn-ui
+# @mertgulcann/rn-ui-kit
 
-Cross-platform React Native UI kit. First component: **ConfirmationModal** (iOS-like alert UI on Android, native `Alert` on iOS).
+Cross-platform React Native UI kit. First component: **ConfirmationModal** (iOS-like UI on Android, native `Alert` on iOS).
+
+Pure JavaScript/TypeScript — no custom native code, no `android/` / `ios/` folders, no Expo config plugin. Works in Expo and bare RN as long as peer deps are installed.
 
 ## Install
 
 ```bash
-npm install @mertgulcann/rn-ui
+npm install @mertgulcann/rn-ui-kit
 ```
 
-Peer dependencies (required):
+Required peers (already in most Expo apps):
 
 - `react`, `react-native`
 - `react-native-reanimated`
 - `react-native-worklets`
 
-Optional:
+Optional: `expo-blur` only if you import `@mertgulcann/rn-ui-kit/expo`.
 
-- `expo-blur` — use `@mertgulcann/rn-ui/expo` backdrop
-- `expo-haptics` — wire via `onSelectionHaptic`
-- `react-native-unistyles` — use `@mertgulcann/rn-ui/unistyles` bridge
+## Usage (same as in-app hook)
 
-## Quick start
+No provider required for basic use:
 
 ```tsx
-import {
-  RnUiProvider,
-  useConfirmationModal,
-} from "@mertgulcann/rn-ui";
+import { useConfirmationModal } from "@mertgulcann/rn-ui-kit";
 
 function Screen() {
   const confirmation = useConfirmationModal();
@@ -36,15 +33,11 @@ function Screen() {
       <Button
         onPress={() =>
           confirmation.show({
-            title: "Delete?",
-            message: "This cannot be undone.",
+            title: "Çıkış Yap",
+            message: "Çıkış yapmak istediğinize emin misiniz?",
             buttons: [
-              { label: "Cancel", role: "cancel", onPress: () => {} },
-              {
-                label: "Delete",
-                role: "destructive",
-                onPress: () => {},
-              },
+              { label: "İptal", role: "cancel", onPress: () => {} },
+              { label: "Çıkış Yap", role: "destructive", onPress: () => {} },
             ],
           })
         }
@@ -53,44 +46,23 @@ function Screen() {
     </>
   );
 }
-
-export function App() {
-  return (
-    <RnUiProvider>
-      <Screen />
-    </RnUiProvider>
-  );
-}
 ```
 
-## Unistyles (e.g. Pepapp)
+API: `{ show, hide, modal }` — identical to Pepapp’s `useConfirmationModal`.
+
+## Optional: theme / haptics / blur (one-time at app root)
+
+Only needed if you want Pepapp Unistyles colors, haptics, or expo-blur:
 
 ```tsx
-import { UnistylesThemeBridge } from "@mertgulcann/rn-ui/unistyles";
-import { useUnistyles } from "react-native-unistyles";
-import * as AccessibleHaptics from "@/pepolution/haptics/accessible-haptics";
-import { ExpoBlurBackdrop } from "@mertgulcann/rn-ui/expo";
-
-const { theme } = useUnistyles();
-
-<UnistylesThemeBridge
-  unistylesTheme={theme}
-  onSelectionHaptic={() => AccessibleHaptics.selectionAsync()}
-  renderBackdrop={() => <ExpoBlurBackdrop intensity={25} fallbackOpacity={0.35} />}
->
-  {children}
-</UnistylesThemeBridge>
+import { RnUiProvider } from "@mertgulcann/rn-ui-kit";
+import { UnistylesThemeBridge } from "@mertgulcann/rn-ui-kit/unistyles";
+import { ExpoBlurBackdrop } from "@mertgulcann/rn-ui-kit/expo";
 ```
 
-## Local development (file: link)
+## Why no `android/` / `ios/` folders?
 
-```json
-{
-  "dependencies": {
-    "@mertgulcann/rn-ui": "file:../rn-ui"
-  }
-}
-```
+Those folders appear in **native modules** (`create-expo-module`, Turbo Modules, ViewManagers). This package only uses React Native’s built-in `Modal` + `Alert` and Reanimated — platform choice is in JS (`Platform.OS`). No native compile step, no autolinking.
 
 ## License
 

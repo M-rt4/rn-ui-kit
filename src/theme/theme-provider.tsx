@@ -85,9 +85,11 @@ export const RnUiProvider = ({
 
 export const useRnUi = (): RnUiContextValue => {
   const ctx = useContext(RnUiContext);
+  const colorScheme = useColorScheme();
   if (!ctx) {
-    const schemeFallback = defaultLightTheme;
-    return { theme: schemeFallback };
+    return {
+      theme: colorScheme === "dark" ? defaultDarkTheme : defaultLightTheme,
+    };
   }
   return ctx;
 };

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 lib/
+*.tgz
 *.log
 .DS_Store
 .idea/
